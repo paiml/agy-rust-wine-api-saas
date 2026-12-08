@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VinoBase: wine ratings data API</title>
+  <meta name="description" content="Ratings, regions and tasting notes for 32,000+ wines, served as a fast JSON API.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html">VinoBase</a>
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="developers.html">Developers</a></li>
+        <li><a href="signup.html">Get a key</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Wine data your app can trust, one request away</h1>
+      <p>Ratings, regions, varieties and tasting notes for more than 32,000 wines, served as a fast JSON API. Start free, no credit card.</p>
+      <div class="actions">
+        <a class="button" href="signup.html">Get a free API key</a>
+        <a class="button secondary" href="#try">Try it now</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Why developers pick VinoBase</h2>
+      <div class="grid">
+        <div class="card"><div class="stat">32,780</div><h3>Rated wines</h3><p>Every record has a rating, a region and a variety, ready to filter.</p></div>
+        <div class="card"><div class="stat">5</div><h3>Simple endpoints</h3><p>Filter, search, browse by region, and get aggregates. Documented with OpenAPI.</p></div>
+        <div class="card"><div class="stat">1 min</div><h3>To your first call</h3><p>Sign up with an email, paste the key, and call the API with curl.</p></div>
+      </div>
+    </section>
+
+    <section id="try" aria-labelledby="try-title">
+      <h2 id="try-title">Try the live API</h2>
+      <form id="try-it" class="card">
+        <div class="row">
+          <div>
+            <label for="try-key">API key</label>
+            <input id="try-key" name="key" placeholder="wk_…" autocomplete="off">
+          </div>
+          <div>
+            <label for="try-endpoint">Request</label>
+            <select id="try-endpoint" name="endpoint">
+              <option value="/wines/search?q=bourbon&amp;limit=3">Search "bourbon"</option>
+              <option value="/wines?region=Oregon&amp;min_rating=94&amp;limit=5">Oregon wines rated 94+</option>
+              <option value="/varieties">Varieties with average ratings</option>
+              <option value="/health">Health check (no key needed)</option>
+            </select>
+          </div>
+          <div><button class="button" type="submit">Send request</button></div>
+        </div>
+        <p class="note">No key yet? <a href="signup.html">Get one free</a>. Without a key the API answers 401.</p>
+        <p id="try-status" class="status" role="status"></p>
+        <pre><code id="try-output">Response appears here.</code></pre>
+      </form>
+    </section>
+  </main>
+  <footer>VinoBase · Wine ratings data API · MVP: billing is not live yet</footer>
+</body>
+</html>

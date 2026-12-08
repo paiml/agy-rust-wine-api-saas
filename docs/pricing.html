@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing · VinoBase</title>
+  <meta name="description" content="Simple plans for the VinoBase wine data API.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html">VinoBase</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+        <li><a href="developers.html">Developers</a></li>
+        <li><a href="signup.html">Get a key</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Simple pricing</h1>
+      <p>Start free. Upgrade when your app needs more requests.</p>
+    </section>
+    <div class="grid">
+      <div class="card">
+        <h3>Free</h3>
+        <div class="price">$0 <small>/ month</small></div>
+        <ul><li>30 requests per minute</li><li>All endpoints</li><li>Community support</li></ul>
+        <a class="button secondary" href="signup.html?plan=free">Start free</a>
+      </div>
+      <div class="card featured">
+        <h3>Pro</h3>
+        <div class="price">$29 <small>/ month</small></div>
+        <ul><li>300 requests per minute</li><li>All endpoints</li><li>Email support</li></ul>
+        <a class="button" href="signup.html?plan=pro">Start Pro</a>
+        <p class="note">Free during the beta: billing is not live yet.</p>
+      </div>
+      <div class="card">
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <ul><li>Custom limits</li><li>Bulk data exports</li><li>SLA</li></ul>
+        <a class="button secondary" href="mailto:sales@example.com">Contact us</a>
+      </div>
+    </div>
+  </main>
+  <footer>VinoBase · Wine ratings data API · MVP: billing is not live yet</footer>
+</body>
+</html>

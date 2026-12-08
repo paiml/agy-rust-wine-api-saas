@@ -1,0 +1,188 @@
+openapi: 3.1.0
+info:
+  title: Wine Ratings API
+  version: 0.1.0
+  description: |
+    Ratings, regions, and tasting notes for more than 32,000 wines.
+    Every data endpoint needs an API key in the `x-api-key` header.
+    Get a free key with `POST /signup`.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:3000
+    description: Local development
+security:
+  - ApiKeyAuth: []
+tags:
+  - name: account
+  - name: wines
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Service health and row count
+      tags: [account]
+      security: []
+      responses:
+        "200":
+          description: The service is up
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, wines]
+                properties:
+                  status: { type: string, example: ok }
+                  wines: { type: integer, example: 32780 }
+  /signup:
+    post:
+      operationId: signup
+      summary: Get an API key (shown once; billing is mocked)
+      tags: [account]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+                plan: { type: string, enum: [free, pro], default: free }
+      responses:
+        "201":
+          description: Key issued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SignupResponse" }
+        "400": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /wines:
+    get:
+      operationId: listWines
+      summary: List wines with optional filters
+      tags: [wines]
+      parameters:
+        - { name: region, in: query, schema: { type: string }, description: Substring match, example: California }
+        - { name: variety, in: query, schema: { type: string }, description: Substring match, example: Red Wine }
+        - { name: min_rating, in: query, schema: { type: number }, example: 90 }
+        - { name: max_rating, in: query, schema: { type: number }, example: 95 }
+        - $ref: "#/components/parameters/Limit"
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        "200": { $ref: "#/components/responses/WineList" }
+        "401": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /wines/search:
+    get:
+      operationId: searchWines
+      summary: Search names and tasting notes, best rated first
+      tags: [wines]
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, minLength: 2 }, example: bourbon }
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200": { $ref: "#/components/responses/WineList" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /wines/region/{region}:
+    get:
+      operationId: winesByRegion
+      summary: Wines from exactly one region
+      tags: [wines]
+      parameters:
+        - { name: region, in: path, required: true, schema: { type: string }, example: "Napa Valley, California" }
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200": { $ref: "#/components/responses/WineList" }
+        "401": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /regions:
+    get:
+      operationId: listRegions
+      summary: Every region with its wine count
+      tags: [wines]
+      responses:
+        "200":
+          description: Region name to count
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: { type: integer }
+              example: { "California": 2512, "Oregon": 690 }
+        "401": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /varieties:
+    get:
+      operationId: listVarieties
+      summary: Every variety with its count and average rating
+      tags: [wines]
+      responses:
+        "200":
+          description: Variety name to stats
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: { $ref: "#/components/schemas/VarietyInfo" }
+        "401": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 500, default: 50 }
+  responses:
+    WineList:
+      description: Matching wines
+      content:
+        application/json:
+          schema:
+            type: array
+            items: { $ref: "#/components/schemas/Wine" }
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: { type: string }
+  schemas:
+    Wine:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        grape: { type: [string, "null"] }
+        region: { type: [string, "null"] }
+        variety: { type: [string, "null"] }
+        rating: { type: [number, "null"] }
+        notes: { type: [string, "null"] }
+    VarietyInfo:
+      type: object
+      required: [count, avg_rating]
+      properties:
+        count: { type: integer }
+        avg_rating: { type: number }
+    SignupResponse:
+      type: object
+      required: [api_key, email, plan, requests_per_minute, billing]
+      properties:
+        api_key: { type: string, example: wk_0123456789abcdef0123456789abcdef }
+        email: { type: string }
+        plan: { type: string, enum: [free, pro] }
+        requests_per_minute: { type: integer }
+        billing: { type: string, enum: [mocked] }
