@@ -1,0 +1,8 @@
+,name,grape,region,variety,rating,notes
+0,Test Cabernet 2020,,California,Red Wine,92.5,"Rich and bold with notes of cherry"
+1,Test Chardonnay 2021,,California,White Wine,88.0,"Crisp and clean with citrus notes"
+2,Test Pinot Noir 2019,,Oregon,Red Wine,90.0,"Light bodied with earthy undertones"
+3,Bourbon Barrel Aged Red,,Texas,Red Wine,95.0,"Aged in bourbon barrels
+with vanilla notes"
+4,Test Sauvignon Blanc,,Washington,White Wine,86.5,"Fresh and herbaceous"
+5,,,Nowhere,Red Wine,80.0,"Row without a name is skipped"

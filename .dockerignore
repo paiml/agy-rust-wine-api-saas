@@ -1,0 +1,11 @@
+target/
+.git/
+.github/
+.agents/
+docs/
+course/
+deploy/
+tests/
+*.db
+*.db-*
+.env*

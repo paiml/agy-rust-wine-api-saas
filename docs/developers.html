@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developers · VinoBase</title>
+  <meta name="description" content="Code examples for the VinoBase wine data API.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html">VinoBase</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="developers.html" aria-current="page">Developers</a></li>
+        <li><a href="signup.html">Get a key</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Developer documentation</h1>
+      <p>Send your key in the <code>x-api-key</code> header. The full contract is in the <a href="https://github.com/paiml/agy-rust-wine-api-saas/blob/main/openapi.yaml">OpenAPI spec</a>.</p>
+    </section>
+
+    <section aria-labelledby="endpoints">
+      <h2 id="endpoints">Endpoints</h2>
+      <div class="card">
+        <ul>
+          <li><code>GET /wines</code>: filter by <code>region</code>, <code>variety</code>, <code>min_rating</code>, <code>max_rating</code>; page with <code>limit</code> (max 500) and <code>offset</code></li>
+          <li><code>GET /wines/search?q=bourbon</code>: search names and tasting notes, best rated first</li>
+          <li><code>GET /wines/region/{region}</code>: one exact region</li>
+          <li><code>GET /regions</code>: every region with its wine count</li>
+          <li><code>GET /varieties</code>: every variety with its count and average rating</li>
+        </ul>
+        <p class="note">Errors are JSON: <code>{"error": "..."}</code>. 401 means a missing or invalid key; 429 means you passed your per-minute limit.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="curl">
+      <h2 id="curl">curl</h2>
+<pre><code>export WINE_API_KEY=wk_your_key_here
+curl -H "x-api-key: $WINE_API_KEY" \
+  "http://localhost:3000/wines?region=Oregon&amp;min_rating=94&amp;limit=5"</code></pre>
+    </section>
+
+    <section aria-labelledby="python">
+      <h2 id="python">Python</h2>
+<pre><code>import os
+import requests
+
+response = requests.get(
+    "http://localhost:3000/wines/search",
+    params={"q": "bourbon", "limit": 5},
+    headers={"x-api-key": os.environ["WINE_API_KEY"]},
+    timeout=10,
+)
+response.raise_for_status()
+for wine in response.json():
+    print(wine["rating"], wine["name"])</code></pre>
+    </section>
+
+    <section aria-labelledby="javascript">
+      <h2 id="javascript">JavaScript</h2>
+<pre><code>const response = await fetch(
+  "http://localhost:3000/varieties",
+  { headers: { "x-api-key": process.env.WINE_API_KEY } },
+);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+console.log(await response.json());</code></pre>
+    </section>
+  </main>
+  <footer>VinoBase · Wine ratings data API · MVP: billing is not live yet</footer>
+</body>
+</html>

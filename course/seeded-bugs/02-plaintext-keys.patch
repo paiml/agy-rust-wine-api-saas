@@ -1,0 +1,22 @@
+--- a/src/auth.rs	2026-11-19 09:44:26.195333500 +0100
++++ b/src/auth.rs	2026-11-19 09:44:26.205531244 +0100
+@@ -96,7 +96,7 @@
+             error::ApiError::new(StatusCode::UNAUTHORIZED, "missing x-api-key header")
+         })?;
+ 
+-    let key_hash = hash_key(key);
++    let key_hash = key.to_string();
+     let plan: Option<(String,)> = sqlx::query_as("SELECT plan FROM api_keys WHERE key_hash = ?")
+         .bind(&key_hash)
+         .fetch_optional(&state.pool)
+--- a/src/lib.rs	2026-11-19 09:44:26.204281489 +0100
++++ b/src/lib.rs	2026-11-19 09:44:26.204531234 +0100
+@@ -163,7 +163,7 @@
+ 
+     let api_key = auth::generate_key();
+     let inserted = sqlx::query("INSERT INTO api_keys (key_hash, email, plan) VALUES (?, ?, ?)")
+-        .bind(auth::hash_key(&api_key))
++        .bind(&api_key)
+         .bind(&email)
+         .bind(plan.as_str())
+         .execute(&state.pool)

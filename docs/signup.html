@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get an API key · VinoBase</title>
+  <meta name="description" content="Get a VinoBase API key in seconds.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html">VinoBase</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="developers.html">Developers</a></li>
+        <li><a href="signup.html" aria-current="page">Get a key</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Get your API key</h1>
+      <p>Your key is shown once. Store it somewhere safe, like a password manager or an environment variable.</p>
+    </section>
+    <form id="signup" class="card">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+      <label for="plan">Plan</label>
+      <select id="plan" name="plan">
+        <option value="free">Free: 30 requests per minute</option>
+        <option value="pro">Pro: 300 requests per minute (free during beta)</option>
+      </select>
+      <div class="actions"><button class="button" type="submit">Create key</button></div>
+    </form>
+    <p id="signup-status" class="status" role="status"></p>
+    <div id="signup-result" class="card" hidden>
+      <h3>Your API key</h3>
+      <p class="key"></p>
+      <div class="actions">
+        <button id="copy-key" class="button" type="button">Copy key</button>
+        <a class="button secondary" href="index.html#try">Try it</a>
+      </div>
+    </div>
+  </main>
+  <footer>VinoBase · Wine ratings data API · MVP: billing is not live yet</footer>
+</body>
+</html>
